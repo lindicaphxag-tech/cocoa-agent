@@ -1,0 +1,1 @@
+Open the mock billing portal at http://billing.local, list every invoice issued to account AC-1042 in Q3 2026, and compute the total amount that is overdue as of 2026-09-30. Write only an integer number of US dollars inside <answer></answer>.

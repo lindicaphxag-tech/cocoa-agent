@@ -1,0 +1,1 @@
+The venue page at http://venue.local lists room dimensions and the rule that each seat needs 1.2 square metres with a 0.9 metre clearance strip along the stage wall of 6 metres. Compute the maximum whole number of seats for Room B. Answer as an integer inside <answer></answer>.

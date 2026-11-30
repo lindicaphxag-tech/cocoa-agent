@@ -1,0 +1,1 @@
+In the ad console at http://ads.local, pull the spend and attributed revenue for campaigns C-31 and C-44 for October 2026, then compute portfolio ROI as (revenue - spend) / spend, rounded to two decimals and expressed as a percentage without the % sign. Answer inside <answer></answer>.
