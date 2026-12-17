@@ -58,6 +58,12 @@ def validate_versions(versions: Iterable[FactVersion]) -> tuple[str, ...]:
                 errors.append(f"unknown_superseded_record:{item.record_id}:{target_id}")
             elif target.recorded_at >= item.recorded_at:
                 errors.append(f"non_forward_supersession:{item.record_id}:{target_id}")
+            elif target.key != item.key:
+                errors.append(f"cross_key_supersession:{item.record_id}:{target_id}")
+            elif (item.valid_to is not None and item.valid_to <= target.valid_from) or (
+                target.valid_to is not None and target.valid_to <= item.valid_from
+            ):
+                errors.append(f"non_overlapping_supersession:{item.record_id}:{target_id}")
     return tuple(sorted(errors))
 
 def query_fact(versions: Iterable[FactVersion], *, key: str,
