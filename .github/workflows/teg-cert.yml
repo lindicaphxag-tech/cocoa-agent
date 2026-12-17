@@ -1,0 +1,22 @@
+name: TEG-Cert research prototype
+on:
+  push:
+    paths:
+      - "research/teg_cert/**"
+      - ".github/workflows/teg-cert.yml"
+  pull_request:
+    paths:
+      - "research/teg_cert/**"
+      - ".github/workflows/teg-cert.yml"
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run dependency-free test suite
+        run: |
+          cd research/teg_cert
+          python -m unittest discover -s tests -v
