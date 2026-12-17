@@ -66,7 +66,7 @@ class TEGCertTests(unittest.TestCase):
     def test_diagnostics_do_not_override_hard_failure(self):
         report = audit_trace([Action("a1", 11, "move", ("absent",))], [], Policy())
         self.assertFalse(report.certified)
-        self.assertEqual(report.diagnostics["actions_with_evidence_ratio"], 1.0)
+        self.assertEqual(report.diagnostics["actions_with_evidence_reference_ratio"], 1.0)
 
 
 if __name__ == "__main__":
