@@ -143,7 +143,7 @@ def audit_trace(
     evidence_count = len(evidence_list)
     diagnostics = {
         "hard_violation_count": float(error_count),
-        "actions_with_evidence_ratio": (
+        "actions_with_evidence_reference_ratio": (
             sum(bool(a.evidence_ids) for a in action_list) / action_count if action_count else 1.0
         ),
         "irreversible_action_ratio": (
