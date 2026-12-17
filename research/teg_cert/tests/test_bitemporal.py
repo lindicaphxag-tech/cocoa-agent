@@ -35,6 +35,16 @@ class BitemporalTests(unittest.TestCase):
         errors = validate_versions([self.original, bad])
         self.assertTrue(any("non_forward_supersession" in e for e in errors))
 
+    def test_cross_key_supersession_rejected(self):
+        other = FactVersion("r2", "different.key", "closed", 100, 200, 130, ("r1",))
+        errors = validate_versions([self.original, other])
+        self.assertTrue(any("cross_key_supersession" in e for e in errors))
+
+    def test_non_overlapping_supersession_rejected(self):
+        later = FactVersion("r2", "facility.status", "closed", 250, 300, 130, ("r1",))
+        errors = validate_versions([self.original, later])
+        self.assertTrue(any("non_overlapping_supersession" in e for e in errors))
+
     def test_invalid_interval_rejected(self):
         bad = FactVersion("r2", "x", "v", 10, 10, 20)
         self.assertTrue(any("invalid_valid_interval" in e for e in validate_versions([bad])))
