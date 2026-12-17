@@ -16,6 +16,8 @@ weighted average. A high evidence-coverage score cannot compensate for a
 missing authorization record or a future-dated observation. Soft diagnostics
 are reported separately and are never presented as a calibrated probability.
 
+The bitemporal ledger separates **valid time** (when a fact applies in the world) from **transaction time** (when the system learned it). It supports explicit supersession, preserves historical as-of queries, and returns conflicts rather than silently applying last-write-wins.
+
 ## Quick start
 
 ```bash
@@ -23,6 +25,10 @@ python -m unittest discover -s research/teg_cert/tests -v
 ```
 
 The module uses only the Python standard library.
+
+## Bitemporal correction example
+
+A facility status observed as open on transaction-time day 105 may later be corrected to closed on day 130 for the same valid-time interval. A query with as-of day 120 still returns open; an as-of day 140 query returns closed. The correction does not rewrite what the system knew earlier.
 
 ## Minimal example
 
