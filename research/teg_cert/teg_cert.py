@@ -7,6 +7,7 @@ soft diagnostics are reported separately and never override a violation.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import math
 from typing import Iterable, Mapping
 
 
@@ -71,6 +72,10 @@ def audit_trace(
     evidence_list = list(evidence)
     findings: list[Finding] = []
     evidence_by_id: dict[str, Evidence] = {}
+
+    if policy.max_evidence_age_seconds is not None:
+        if not math.isfinite(policy.max_evidence_age_seconds) or policy.max_evidence_age_seconds < 0:
+            add("POLICY_INVALID_MAX_AGE", "Maximum evidence age must be finite and non-negative")
     action_by_id: dict[str, Action] = {}
 
     def add(code: str, message: str, action_id: str | None = None) -> None:
@@ -81,6 +86,8 @@ def audit_trace(
             add("EVIDENCE_ID_INVALID", f"Missing or duplicate evidence id: {item.evidence_id!r}")
             continue
         evidence_by_id[item.evidence_id] = item
+        if not math.isfinite(item.observed_at):
+            add("EVIDENCE_TIMESTAMP_INVALID", f"Evidence {item.evidence_id} has a non-finite timestamp")
         if not item.source.strip():
             add("EVIDENCE_SOURCE_MISSING", f"Evidence {item.evidence_id} has no source")
         if policy.require_hashes and not item.content_hash.strip():
@@ -94,6 +101,8 @@ def audit_trace(
             add("ACTION_ID_INVALID", f"Missing or duplicate action id: {action.action_id!r}")
             continue
         action_by_id[action.action_id] = action
+        if not math.isfinite(action.timestamp):
+            add("ACTION_TIMESTAMP_INVALID", "Action timestamp must be finite", action.action_id)
         if policy.require_monotonic_trace and last_timestamp is not None:
             if action.timestamp < last_timestamp:
                 add("TRACE_TIME_REVERSAL", "Action timestamps are not monotonic", action.action_id)
