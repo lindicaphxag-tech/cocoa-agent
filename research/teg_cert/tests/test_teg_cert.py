@@ -58,6 +58,22 @@ class TEGCertTests(unittest.TestCase):
         report = audit_trace(actions, [], Policy())
         self.assertIn("TRACE_TIME_REVERSAL", {f.code for f in report.findings})
 
+    def test_non_finite_action_timestamp_fails_closed(self):
+        report = audit_trace([Action("a1", float("nan"), "move")], [], Policy())
+        self.assertFalse(report.certified)
+        self.assertIn("ACTION_TIMESTAMP_INVALID", {f.code for f in report.findings})
+
+    def test_non_finite_evidence_timestamp_fails_closed(self):
+        bad = Evidence("bad", float("inf"), "sensor", "hash", "scene_state")
+        report = audit_trace([], [bad], Policy())
+        self.assertFalse(report.certified)
+        self.assertIn("EVIDENCE_TIMESTAMP_INVALID", {f.code for f in report.findings})
+
+    def test_negative_freshness_policy_fails_closed(self):
+        report = audit_trace([], [], Policy(max_evidence_age_seconds=-1))
+        self.assertFalse(report.certified)
+        self.assertIn("POLICY_INVALID_MAX_AGE", {f.code for f in report.findings})
+
     def test_empty_trace_is_vacuously_certified(self):
         report = audit_trace([], [], Policy())
         self.assertTrue(report.certified)
